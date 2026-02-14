@@ -1,0 +1,87 @@
+'use client';
+
+import React from 'react';
+import Link from 'next/link';
+
+export default function HomeSection() {
+  return (
+    <section className="min-h-screen flex items-center justify-center relative overflow-hidden bg-linear-to-br from-slate-900 via-purple-900 to-slate-900">
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl -top-48 -left-48 animate-pulse"></div>
+        <div className="absolute w-96 h-96 bg-purple-500/20 rounded-full blur-3xl -bottom-48 -right-48 animate-pulse" style={{ animationDelay: '1s' }}></div>
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="space-y-6 animate-fadeIn">
+          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">
+            Hi, I'm <span className="bg-linear-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent animate-gradient">Amit Bhusal</span>
+          </h1>
+
+          <p className="text-2xl md:text-3xl text-gray-300 mb-6">
+            Full Stack Developer
+          </p>
+
+          <p className="text-lg text-gray-400 max-w-2xl mx-auto mb-8">
+            Building amazing web experiences with React, Next.js, and modern technologies.
+            Passionate about creating beautiful, functional applications.
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <Link
+              href="/projects"
+              className="px-8 py-3 bg-linear-to-r from-cyan-500 to-purple-600 text-white rounded-full font-semibold hover:scale-105 transition-transform duration-300 shadow-lg shadow-purple-500/50"
+            >
+              View My Work
+            </Link>
+            <Link
+              href="/contact"
+              className="px-8 py-3 border-2 border-cyan-400 text-cyan-400 rounded-full font-semibold hover:bg-cyan-400 hover:text-slate-900 transition-all duration-300"
+            >
+              Contact Me
+            </Link>
+          </div>
+        </div>
+
+        <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2">
+          <div className="animate-bounce">
+            <svg className="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <style jsx>{`
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        .animate-fadeIn {
+          animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes gradient {
+          0%,
+          100% {
+            background-position: 0% 50%;
+          }
+          50% {
+            background-position: 100% 50%;
+          }
+        }
+
+        .animate-gradient {
+          background-size: 200% 200%;
+          animation: gradient 3s ease infinite;
+        }
+      `}</style>
+    </section>
+  );
+}
